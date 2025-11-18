@@ -1,4 +1,4 @@
 from controller.AhorcadoController  import *
 
-jugar = AhorcadoController
+jugar = AhorcadoController("Juan")
 jugar.play()

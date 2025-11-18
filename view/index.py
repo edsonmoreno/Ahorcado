@@ -1,4 +1,20 @@
-def mostrar():
-    print("--------------------------")
-    print("          Ahorcado        ")
-    print("--------------------------")
+class Vista:
+    _niivel = 0
+    _jugador = ""
+    
+    def __init__(self, jugador, nivel):
+        self._nivel = nivel
+        self._jugador = jugador
+
+    def mostar(self, objahorcado):
+        print("--------------------------")
+        print("          Ahorcado        ")
+        print("--------------------------")
+        print("")
+        print("")
+        objahorcado.juego()
+        print("\n\n\n")
+        print("")
+        print("indique una letra...")
+        print("Jugador: {} \t niivel:{}".format(self._jugador, self._nivel))
+#fin de clase
