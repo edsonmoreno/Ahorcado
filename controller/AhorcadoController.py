@@ -11,5 +11,6 @@ class AhorcadoController:
     def play(self):
         a = Ahorcado(self.__jugador)
         a.cargarPalabra()
-        self.__vista.mostar(a)
-    
+        while(True):
+            letra = self.__vista.mostar(a)
+            a.evaluar(letra)

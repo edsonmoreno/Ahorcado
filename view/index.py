@@ -17,4 +17,6 @@ class Vista:
         print("")
         print("indique una letra...")
         print("Jugador: {} \t niivel:{}".format(self._jugador, self._nivel))
+        letra = input("")
+        return letra
 #fin de clase
