@@ -14,7 +14,5 @@ class Ahorcado:
     def cargarPalabra(self):    
         self.__palabra_turno = next(self.__objGenerador)
         self.__tampalabra = len(self.__palabra_turno)
-       # self.juego()
-        #print("")
 
     __jugador=""
