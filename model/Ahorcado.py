@@ -59,8 +59,9 @@ class Ahorcado:
     def palabraActual(self):
         return self.__palabra_turno
 
-    def calcularPuntajeObtenido(self):
-        self.__score = self.__aciertos - self.__errores
+    def score(self):
+        self.__score = self.__nmroaciertos - self.__errores
+        return self.__score 
     
     def dibujarAhorcado(self):
         match self.__errores:
