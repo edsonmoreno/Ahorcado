@@ -17,6 +17,7 @@ class AhorcadoController:
             a.EvaluarGanador()
         if(a.getEstatus() == 2):
             print("!Has ganado!")
+            #calcular el puntaje obtenido
         elif(a.getEstatus() == 1):
             print("!Has Perdido!")
         print("La palabra era: ",a.palabraActual())

@@ -10,6 +10,7 @@ class Vista:
         print("--------------------------")
         print("          Ahorcado        ")
         print("--------------------------")
+        print(f"                   {objahorcado.score()}")
         print("")
         print("")
         objahorcado.juego()

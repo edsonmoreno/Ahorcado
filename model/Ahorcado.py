@@ -10,6 +10,7 @@ class Ahorcado:
         self.__aciertos = []
         self.__perdio = True
         self.__estatus = 0
+        self.__score = 0
 
     def juego(self):
         print(" ",end=" ")
@@ -58,6 +59,9 @@ class Ahorcado:
     def palabraActual(self):
         return self.__palabra_turno
 
+    def calcularPuntajeObtenido(self):
+        self.__score = self.__aciertos - self.__errores
+    
     def dibujarAhorcado(self):
         match self.__errores:
             case 1:
