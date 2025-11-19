@@ -20,4 +20,16 @@ class Vista:
         print("Jugador: {} \t niivel:{}".format(self._jugador, self._nivel))
         letra = input("")
         return letra
+    
+    def pantallaGanador(self):
+        pass
+
+    def pantallaBienvenida(self):
+        print("Elije un nombre")
+        nombre = input()
+        self._jugador = nombre
+        return nombre
+    
+    def nivelUp(self, nivel):
+        self._nivel = nivel
 #fin de clase

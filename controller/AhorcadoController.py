@@ -10,6 +10,7 @@ class AhorcadoController:
         
 
     def play(self):
+        self.__vista.pantallaBienvenida()
         a = Ahorcado(self.__jugador)
         while(self.__periste):
             a.cargarPalabra()
@@ -29,6 +30,7 @@ class AhorcadoController:
                 self.__periste = False
             print("La palabra era: ",a.palabraActual())
             input("pulse una tecla para Continuar")
+            self.__vista.nivelUp(self.__level)
             
         
         print("\n\n")
