@@ -12,6 +12,15 @@ class Ahorcado:
         self.__estatus = 0
         self.__score = 0
 
+    
+    def levelUp(self):
+        self.__perdio = True
+        self.__errores = 0
+        self.__nmroaciertos = 0
+        self.__estatus = 0
+        del self.__aciertos
+        self.__aciertos = []
+
     def juego(self):
         print(" ",end=" ")
         for i in range(0,len(self.__palabra_turno)-1):
@@ -26,7 +35,6 @@ class Ahorcado:
         #llenamos nuestro vector paralelo con informacion de las letras
         #acertadas
         for i in range(0,len(self.__palabra_turno)):
-            print("**")
             self.__aciertos.append(False)
 
 
@@ -59,8 +67,10 @@ class Ahorcado:
     def palabraActual(self):
         return self.__palabra_turno
 
-    def score(self):
+    def calcularScore(self):
         self.__score = self.__nmroaciertos - self.__errores
+
+    def score(self):
         return self.__score 
     
     def dibujarAhorcado(self):
