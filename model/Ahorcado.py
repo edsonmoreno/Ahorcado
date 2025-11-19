@@ -6,12 +6,15 @@ class Ahorcado:
         self.__p = Palabras()
         self.__objGenerador = self.__p.palabra()
         self.__errores = 0
+        self.__nmroaciertos = 0
         self.__aciertos = []
+        self.__perdio = True
+        self.__estatus = 0
 
     def juego(self):
         print(" ",end=" ")
         for i in range(0,len(self.__palabra_turno)-1):
-            if(self.__aciertos[i]):
+            if(self.__aciertos[i]): 
                 print(self.__palabra_turno[i],end=" ")
             else :
                 print("_",end=" ")
@@ -31,7 +34,120 @@ class Ahorcado:
         for i in range(0,len(self.__palabra_turno)-1):
             if(letra_elejida == self.__palabra_turno[i]):
                 self.__aciertos[i] =True
-            else:
-                print("la letra no esta")
+                x=1
+
+        if (x == 0):
+            self.__errores = self.__errores + 1
+        else:
+            self.__nmroaciertos = self.__nmroaciertos +1
+     #   self.EvaluarGanador()
+        self.dibujarAhorcado()
+
+
+    def EvaluarGanador(self):
+        x=0
+        for i in range(0,len(self.__palabra_turno)-1):
+            if self.__aciertos[i] :
+                x=x+1
+        #si tiene la misma cantidad de aciertos que letras
+        print("aciertos x: ",x)
+        if(x == len(self.__palabra_turno)-1 ):
+            self.__perdio = False
+            self.__estatus = 2
+
+    def palabraActual(self):
+        return self.__palabra_turno
+
+    def dibujarAhorcado(self):
+        match self.__errores:
+            case 1:
+                print("")
+                print("")
+                print("")
+                print("|    ")
+                print("|    ")
+                print("|    ")
+                print("|     ")
+                print("|___________")
+            case 2:
+                print("")
+                print("")
+                print("_____")
+                print("|    ")
+                print("|    ")
+                print("|    ")
+                print("|     ")
+                print("|___________")
+            case 3:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    ")
+                print("|    ")
+                print("|     ")
+                print("|___________")
+            case 4:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    0")
+                print("|    ")
+                print("|     ")
+                print("|___________")
+            case 5:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    0")
+                print("|   / ")
+                print("|     ")
+                print("|___________")
+            case 6:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    0")
+                print("|   /| ")
+                print("|     ")
+                print("|___________")
+            case 7:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    0")
+                print("|   /|\ ")
+                print("|     ")
+                print("|___________")
+            case 8:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    0")
+                print("|   /|\ ")
+                print("|    / ")
+                print("|___________")
+            case 9:
+                print("")
+                print("")
+                print("_____")
+                print("|    |")
+                print("|    0")
+                print("|   /|\ ")
+                print("|    /\ ")
+                print("|___________")
+                self.__perdio = False
+                self.__estatus = 1
+
+    def getEstatus(self):
+        return self.__estatus
+
+    def getPerdio(self):
+        return self.__perdio
         
     __jugador=""
