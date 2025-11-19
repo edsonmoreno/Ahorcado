@@ -23,7 +23,7 @@ class Ahorcado:
 
     def juego(self):
         print(" ",end=" ")
-        for i in range(0,len(self.__palabra_turno)-1):
+        for i in range(0,len(self.__palabra_turno)):
             if(self.__aciertos[i]): 
                 print(self.__palabra_turno[i],end=" ")
             else :
@@ -40,7 +40,7 @@ class Ahorcado:
 
     def evaluar(self, letra_elejida,):
         x=0
-        for i in range(0,len(self.__palabra_turno)-1):
+        for i in range(0,len(self.__palabra_turno)):
             if(letra_elejida == self.__palabra_turno[i]):
                 self.__aciertos[i] =True
                 x=1
@@ -55,12 +55,12 @@ class Ahorcado:
 
     def EvaluarGanador(self):
         x=0
-        for i in range(0,len(self.__palabra_turno)-1):
+        for i in range(0,len(self.__palabra_turno)):
             if self.__aciertos[i] :
                 x=x+1
         #si tiene la misma cantidad de aciertos que letras
         print("aciertos x: ",x)
-        if(x == len(self.__palabra_turno)-1 ):
+        if(x == len(self.__palabra_turno)):
             self.__perdio = False
             self.__estatus = 2
 
