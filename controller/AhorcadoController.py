@@ -1,4 +1,5 @@
 from model.Ahorcado import *
+from controller.JugadorController import *
 from view.index import *
 
 class AhorcadoController:
@@ -10,7 +11,9 @@ class AhorcadoController:
         
 
     def play(self):
-        self.__vista.pantallaBienvenida()
+        npc = self.__vista.pantallaBienvenida()
+        npj = JugadorController(npc)
+
         a = Ahorcado(self.__jugador)
         while(self.__periste):
             a.cargarPalabra()
@@ -29,7 +32,9 @@ class AhorcadoController:
                 print("!Has Perdido!")
                 self.__periste = False
             print("La palabra era: ",a.palabraActual())
+            npj.UPDATE(a.score(), self.__level)
             input("pulse una tecla para Continuar")
+            self.__vista.deseaSalvar(npj)
             self.__vista.nivelUp(self.__level)
             
         

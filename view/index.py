@@ -32,4 +32,10 @@ class Vista:
     
     def nivelUp(self, nivel):
         self._nivel = nivel
+
+    def deseaSalvar(self, jugadorController):
+        print("¿Desea Salvar su partida?: \ns->si \nn->no")
+        resp = input()
+        if(resp == "s"):
+            jugadorController.salvar()
 #fin de clase
